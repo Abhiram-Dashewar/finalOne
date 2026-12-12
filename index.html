@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onyx &amp; Gilded — Student Project Marketplace</title>
+<meta name="description" content="Buy and sell student-built hardware and software projects. Browse, filter, contact sellers directly. No sign-up required.">
+<meta name="theme-color" content="#12100E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312100E'/%3E%3Cpath d='M16 5 27 16 16 27 5 16Z' fill='none' stroke='%23C9A96E' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#explore">Skip to projects</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="siteHeader">
+  <div class="container header__inner">
+    <a class="brand" href="#home" aria-label="Onyx and Gilded — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" focusable="false">
+          <path d="M16 2 30 16 16 30 2 16Z" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">Onyx <em>&amp;</em> Gilded</span>
+        <span class="brand__tag">Student Project Marketplace</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="primaryNav" aria-label="Primary navigation">
+      <ul class="nav__list">
+        <li><a class="nav__link is-active" href="#home">Home</a></li>
+        <li><a class="nav__link" href="#explore">Explore Projects</a></li>
+        <li><a class="nav__link" href="#about">About</a></li>
+        <li><a class="nav__link" href="#sell">Sell Project</a></li>
+      </ul>
+      <a class="btn btn--gold btn--sm nav__cta" href="#sell">List your project</a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__bar"></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="home">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <p class="eyebrow">Student-built · Campus-tested</p>
+      <h1 class="hero__title">Build. Showcase.<br><span class="accent">Sell.</span> Repeat.</h1>
+      <p class="hero__text">
+        Your projects deserve an audience. Discover innovative student projects or turn your
+        hard work into an opportunity.
+      </p>
+
+      <form class="hero__search" id="heroSearchForm" role="search" autocomplete="off">
+        <span class="hero__search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        </span>
+        <label class="visually-hidden" for="heroSearch">Search projects</label>
+        <input id="heroSearch" type="search" placeholder="Search by project, technology or keyword…" aria-label="Search projects">
+        <button class="btn btn--gold" type="submit">Search</button>
+      </form>
+
+      <div class="hero__actions">
+        <a class="btn btn--gold btn--lg" href="#explore">Explore Projects</a>
+        <a class="btn btn--outline btn--lg" href="#sell">Sell Your Project</a>
+      </div>
+
+      <ul class="hero__meta">
+        <li>No sign-up required</li>
+        <li>Direct seller contact</li>
+        <li>Prices in ₹ INR</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= EXPLORE ================= -->
+  <section class="section section--paper" id="explore">
+    <div class="container">
+
+      <div class="section__head">
+        <div>
+          <p class="eyebrow eyebrow--dark">The marketplace</p>
+          <h2 class="section__title">Explore Projects</h2>
+          <p class="section__text">
+            Browse hardware builds and software tools made by students across campuses.
+            Every listing includes the components and a direct line to the seller.
+          </p>
+        </div>
+        <p class="section__stat">
+          <span id="resultsMeta" aria-live="polite">Loading projects…</span>
+        </p>
+      </div>
+
+      <p class="notice">
+        <span class="notice__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+        </span>
+        <span><strong>Prototype note:</strong> listings you publish are saved in <em>this</em> browser only.
+        Other devices won’t see them until a backend is connected.</span>
+      </p>
+
+      <div class="explore__toolbar">
+        <div class="search-field">
+          <span class="search-field__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          </span>
+          <label class="visually-hidden" for="exploreSearch">Search projects</label>
+          <input id="exploreSearch" type="search" placeholder="Search projects…" autocomplete="off">
+        </div>
+
+        <div class="sort-field">
+          <label for="sortSelect">Sort by</label>
+          <select id="sortSelect">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="newest">Newest first</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Filter projects by category">
+        <button class="chip is-active" type="button" data-category="all">
+          All Projects <span class="chip__count" data-count="all">0</span>
+        </button>
+        <button class="chip" type="button" data-category="hardware">
+          Hardware <span class="chip__count" data-count="hardware">0</span>
+        </button>
+        <button class="chip" type="button" data-category="software">
+          Software <span class="chip__count" data-count="software">0</span>
+        </button>
+      </div>
+
+      <div class="project-grid" id="projectGrid"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <span class="empty-state__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        </span>
+        <h3>No projects match your search</h3>
+        <p>Try a different keyword, switch the category filter, or reset everything.</p>
+        <button class="btn btn--dark" type="button" id="resetFilters">Reset filters</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SELL ================= -->
+  <section class="section section--umber" id="sell">
+    <div class="container sell__grid">
+
+      <div class="sell__intro">
+        <p class="eyebrow">Turn work into opportunity</p>
+        <h2 class="section__title">Sell Your Project</h2>
+        <p class="section__text section__text--light">
+          Publish your build in under two minutes. Add photos, describe what it does,
+          set your price, and let interested buyers call or WhatsApp you directly.
+        </p>
+
+        <ul class="checklist">
+          <li>No account, no commission, no middleman</li>
+          <li>Buyers contact you on your own number</li>
+          <li>Hardware kits and software source code both welcome</li>
+          <li>Listings appear instantly in the marketplace</li>
+        </ul>
+
+        <div class="sell__note">
+          <strong>How storage works here:</strong> this prototype keeps your listing in
+          LocalStorage inside your browser. It persists after refresh on this device, but it
+          is not shared with other visitors yet.
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-success" id="formSuccess" hidden>
+          <span class="form-success__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>
+          </span>
+          <div>
+            <strong>Listing published</strong>
+            <p id="successText">Your project is now live.</p>
+          </div>
+          <a class="btn btn--dark btn--sm" href="#explore" id="successLink">View in marketplace</a>
+        </div>
+
+        <form class="form" id="sellForm" novalidate>
+          <div class="form__grid">
+
+            <div class="field field--full">
+              <label for="projectTitle">Project title <span class="req">*</span></label>
+              <input id="projectTitle" name="title" type="text" maxlength="80"
+                     placeholder="Autonomous line-following robot" autocomplete="off">
+              <p class="field__error" id="err-title"></p>
+            </div>
+
+            <div class="field">
+              <label for="projectPrice">Price (INR) <span class="req">*</span></label>
+              <div class="input-prefix">
+                <span aria-hidden="true">₹</span>
+                <input id="projectPrice" name="price" type="number" min="1" step="1" placeholder="2499">
+              </div>
+              <p class="field__error" id="err-price"></p>
+            </div>
+
+            <div class="field">
+              <label for="projectSeller">Your name <span class="req">*</span></label>
+              <input id="projectSeller" name="seller" type="text" maxlength="60"
+                     placeholder="Ananya Sharma" autocomplete="name">
+              <p class="field__error" id="err-seller"></p>
+            </div>
+
+            <div class="field field--full">
+              <label>Category <span class="req">*</span></label>
+              <div class="segmented">
+                <input type="radio" id="catHardware" name="category" value="Hardware">
+                <label for="catHardware">Hardware</label>
+                <input type="radio" id="catSoftware" name="category" value="Software">
+                <label for="catSoftware">Software</label>
+              </div>
+              <p class="field__error" id="err-category"></p>
+            </div>
+
+            <div class="field field--full">
+              <label for="projectDesc">Project description <span class="req">*</span></label>
+              <textarea id="projectDesc" name="description" rows="5" maxlength="700"
+                        placeholder="What does it do, how does it work, and what is included?"></textarea>
+              <p class="field__error" id="err-description"></p>
+            </div>
+
+            <div class="field field--full">
+              <label for="projectComponents">Components / technologies <span class="opt">(optional)</span></label>
+              <input id="projectComponents" name="components" type="text"
+                     placeholder="Arduino Uno, IR sensors, L298N motor driver">
+              <p class="field__hint">Separate each item with a comma.</p>
+            </div>
+
+            <div class="field field--full">
+              <label for="projectImages">Project images <span class="req">*</span></label>
+              <div class="dropzone" id="dropzone">
+                <input type="file" id="projectImages" accept="image/*" multiple aria-label="Upload project images">
+                <span class="dropzone__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+                </span>
+                <p class="dropzone__title">Click or drag images here</p>
+                <p class="dropzone__hint">JPG, PNG or WebP · up to 5 images · max 8MB each</p>
+              </div>
+              <div class="preview-grid" id="previewGrid" aria-live="polite"></div>
+              <p class="field__error" id="err-images"></p>
+            </div>
+
+            <div class="field field--full">
+              <label for="projectPhone">Contact number <span class="req">*</span></label>
+              <input id="projectPhone" name="phone" type="tel" inputmode="numeric" maxlength="16"
+                     placeholder="98765 43210" autocomplete="tel">
+              <p class="field__hint">Buyers will call or WhatsApp you on this number. It is shown publicly.</p>
+              <p class="field__error" id="err-phone"></p>
+            </div>
+
+          </div>
+
+          <div class="form__actions">
+            <button class="btn btn--gold btn--lg" type="submit">Publish listing</button>
+            <button class="btn btn--ghost" type="reset">Clear form</button>
+          </div>
+          <p class="form__note">No account needed. Your listing is stored in this browser only.</p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section section--dark" id="about">
+    <div class="container">
+      <div class="section__head section__head--split">
+        <div>
+          <p class="eyebrow">Why we built this</p>
+          <h2 class="section__title">A marketplace for student work,<br class="hide-sm"> not just student resumes.</h2>
+        </div>
+        <p class="section__text section__text--light">
+          Every semester, thousands of solid projects are built, graded, and then forgotten in a
+          cupboard or a hard drive. Onyx &amp; Gilded gives that work a second life — a place where
+          juniors, hobbyists and startups can find real, tested, student-made builds, and where
+          students learn what it feels like to sell something they made.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-card">
+          <span class="about-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3v4"/><path d="M5 21v-4a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v4"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <h3>Student innovation</h3>
+          <p>Every listing is built by a student, documented honestly, and priced for student budgets.</p>
+        </article>
+
+        <article class="about-card">
+          <span class="about-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          </span>
+          <h3>Project discovery</h3>
+          <p>Search and filter across hardware and software builds instead of scrolling endless chats.</p>
+        </article>
+
+        <article class="about-card">
+          <span class="about-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg>
+          </span>
+          <h3>Student entrepreneurship</h3>
+          <p>Set your own price, deal directly with the buyer, and keep the entire amount.</p>
+        </article>
+
+        <article class="about-card">
+          <span class="about-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5h7v14H4z"/><path d="M13 5h7v9h-7z"/></svg>
+          </span>
+          <h3>Practical knowledge</h3>
+          <p>Component lists, tech stacks and build notes travel with every project you buy.</p>
+        </article>
+
+        <article class="about-card">
+          <span class="about-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 4h3l2 5-2 1a11 11 0 0 0 6 6l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+          </span>
+          <h3>Direct connection</h3>
+          <p>Call or WhatsApp the seller instantly. No accounts, no waiting for approvals.</p>
+        </article>
+
+        <article class="about-card">
+          <span class="about-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 16l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg>
+          </span>
+          <h3>Built to grow</h3>
+          <p>A local-first prototype with a clean data layer, ready to plug into a real backend.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="brand brand--footer" href="#home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false">
+            <path d="M16 2 30 16 16 30 2 16Z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Onyx <em>&amp;</em> Gilded</span>
+          <span class="brand__tag">Student Project Marketplace</span>
+        </span>
+      </a>
+      <p class="footer__desc">
+        A marketplace where students buy, sell and showcase the hardware and software they build.
+      </p>
+    </div>
+
+    <nav class="footer__col" aria-label="Marketplace">
+      <h4>Marketplace</h4>
+      <ul>
+        <li><a href="#explore">Explore projects</a></li>
+        <li><a href="#sell">Sell a project</a></li>
+        <li><a href="#explore">Hardware builds</a></li>
+        <li><a href="#explore">Software builds</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer__col" aria-label="Platform">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#home">How it works</a></li>
+        <li><a href="#sell">Listing guidelines</a></li>
+        <li><a href="#home">Privacy</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@onyxgilded.example">hello@onyxgilded.example</a></li>
+        <li><a href="tel:+910000000000">+91 00000 00000</a></li>
+        <li>Campus Innovation Lab, India</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>&copy; <span id="footerYear">2025</span> Onyx &amp; Gilded. All rights reserved.</p>
+    <p class="footer__note">Prototype · Data stored locally in your browser</p>
+  </div>
+</footer>
+
+<!-- ================= PROJECT DETAILS MODAL ================= -->
+<div class="overlay" id="detailsOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Project details">
+    <div class="modal__bar">
+      <span class="modal__label">Project details</span>
+      <button class="modal__close" type="button" id="detailsClose" aria-label="Close project details">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body" id="detailsBody"></div>
+  </div>
+</div>
+
+<!-- ================= CONFIRM DIALOG ================= -->
+<div class="overlay overlay--confirm" id="confirmOverlay" hidden>
+  <div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmMessage">
+    <h3>Delete this listing?</h3>
+    <p id="confirmMessage"></p>
+    <div class="confirm__actions">
+      <button class="btn btn--ghost" type="button" id="confirmCancel">Cancel</button>
+      <button class="btn btn--danger" type="button" id="confirmOk">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TOASTS ================= -->
+<div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+<noscript>
+  <p style="padding:24px;text-align:center;background:#C9A96E;color:#12100E;">
+    Onyx &amp; Gilded needs JavaScript enabled to show projects and handle listings.
+  </p>
+</noscript>
+
+<script src="js/storage.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
